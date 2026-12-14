@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Banner from './Banner';
 import Brands from './Brands';
 import Review from './Review';
@@ -15,7 +15,9 @@ const Home = () => {
             <OurService></OurService>
             <Brands></Brands>
             <Divider></Divider>
-            <Review reviewPromise={reviewPromise}></Review>
+            <Suspense fallback={<div className="flex justify-center py-12"><span className="loading loading-infinity loading-lg"></span></div>}>
+                <Review reviewPromise={reviewPromise}></Review>
+            </Suspense>
         </div>
     );
 };

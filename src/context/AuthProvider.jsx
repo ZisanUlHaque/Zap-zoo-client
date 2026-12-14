@@ -13,21 +13,37 @@ const AuthProvider = ({ children }) => {
     const registerUser = (email, password) => {
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password)
+            .catch((error) => {
+                setLoading(false);
+                throw error;
+            });
     }
 
     const signInUser = (email, password) => {
         setLoading(true);
         return signInWithEmailAndPassword(auth, email, password)
+            .catch((error) => {
+                setLoading(false);
+                throw error;
+            });
     }
 
     const signInGoogle = () => {
         setLoading(true);
-        return signInWithPopup(auth, googleProvider);
+        return signInWithPopup(auth, googleProvider)
+            .catch((error) => {
+                setLoading(false);
+                throw error;
+            });
     }
 
     const logOut = () => {
         setLoading(true);
-        return signOut(auth);
+        return signOut(auth)
+            .catch((error) => {
+                setLoading(false);
+                throw error;
+            });
     }
 
     const updateUserProfile = (profile) =>{

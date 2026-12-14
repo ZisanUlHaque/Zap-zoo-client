@@ -8,7 +8,8 @@ const PaymentHistory = () => {
   const axiosSecure = useAxios();
 
   const { data: payments = [] } = useQuery({
-    queryKey: ["payments", user.email],
+    queryKey: ["payments", user?.email],
+    enabled: !!user?.email,
     queryFn: async () => {
       const res = await axiosSecure.get(`/payments?email=${user.email}`);
       return res.data;
@@ -17,7 +18,7 @@ const PaymentHistory = () => {
 
   return (
     <div>
-      <h2 className="text-5xl">Payment History: {payments.length}</h2>
+      <h2 className="text-2xl sm:text-4xl font-bold mb-4">Payment History: {payments.length}</h2>
 
       <div className="overflow-x-auto">
         <table className="table table-zebra">

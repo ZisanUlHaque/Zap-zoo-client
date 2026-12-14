@@ -3,7 +3,7 @@ import React from 'react';
 const UserDashboardHome = () => {
     return (
         <div>
-            <h2 className="text-4xl">User Dashing</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold">User Dashboard</h2>
         </div>
     );
 };

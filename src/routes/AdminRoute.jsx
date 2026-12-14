@@ -9,7 +9,7 @@ const AdminRoute = ({children}) => {
 
   if (loading || roleLoading) {
     return (
-      <div>
+      <div className="flex items-center justify-center min-h-[60vh]">
         <span className="loading loading-infinity loading-xl"></span>
       </div>
     );

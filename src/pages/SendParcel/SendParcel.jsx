@@ -1,6 +1,6 @@
 import React from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 
 
 import useAuth from '../../hooks/useAuth';
@@ -12,10 +12,11 @@ const SendParcel = () => {
         register,
         handleSubmit,
         control,
-        // formState: { errors } 
+        formState: { errors }
     } = useForm();
     const { user } = useAuth();
     const axiosSecure = useAxios();
+    const navigate = useNavigate();
 
     const serviceCenters = useLoaderData();
     const regionsDuplicate = serviceCenters.map(c => c.region);
@@ -37,7 +38,7 @@ const SendParcel = () => {
 
         const isDocument = data.parcelType === 'document';
         const isSameDistrict = data.senderDistrict === data.receiverDistrict;
-        const parcelWeight = parseFloat(data.parcelWeight);
+        const parcelWeight = parseFloat(data.parcelWeight) || 0;
 
         let cost = 0;
         if (isDocument) {
@@ -56,7 +57,6 @@ const SendParcel = () => {
             }
         }
 
-        console.log('cost', cost);
         data.cost = cost;
 
         Swal.fire({
@@ -69,75 +69,79 @@ const SendParcel = () => {
             confirmButtonText: "I agree!"
         }).then((result) => {
             if (result.isConfirmed) {
-
                 // save the parcel info to the database
                 axiosSecure.post('/parcels', data)
                     .then(res => {
-                        console.log('after saving parcel', res.data);
-                    })
-
-                // Swal.fire({
-                //     title: "Deleted!",
-                //     text: "Your file has been deleted.",
-                //     icon: "success"
-                // });
+                        if (res.data.insertedId) {
+                            navigate('/dashboard/my-parcels');
+                            Swal.fire({
+                                position: "top-end",
+                                icon: "success",
+                                title: "Parcel has created. Please Pay",
+                                showConfirmButton: false,
+                                timer: 2000
+                            });
+                        }
+                    });
             }
         });
 
     }
 
     return (
-        <div>
-            <h2 className="text-5xl font-bold">Send A Parcel</h2>
-            <form onSubmit={handleSubmit(handleSendParcel)} className='mt-12 p-4 text-black'>
+        <div className="px-4 py-6">
+            <h2 className="text-3xl sm:text-5xl font-bold">Send A Parcel</h2>
+            <form onSubmit={handleSubmit(handleSendParcel)} className='mt-8 sm:mt-12 text-black'>
                 {/* parcel type*/}
-                <div>
-                    <label className="label mr-4">
+                <div className="flex flex-wrap gap-6">
+                    <label className="label cursor-pointer gap-2">
                         <input type="radio" {...register('parcelType')} value="document" className="radio" defaultChecked />
-                        Document
+                        <span>Document</span>
                     </label>
-                    <label className="label">
+                    <label className="label cursor-pointer gap-2">
                         <input type="radio" {...register('parcelType')} value="non-document" className="radio" />
-                        Non-Document
+                        <span>Non-Document</span>
                     </label>
                 </div>
 
                 {/* parcel info: name, weight */}
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-12 my-8'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 my-8'>
                     <fieldset className="fieldset">
                         <label className="label">Parcel Name</label>
-                        <input type="text" {...register('parcelName')} className="input w-full" placeholder="Parcel Name" />
+                        <input type="text" {...register('parcelName', { required: true })} className="input w-full" placeholder="Parcel Name" />
+                        {errors.parcelName && <p className='text-red-500 text-sm'>Parcel name is required</p>}
                     </fieldset>
                     <fieldset className="fieldset">
                         <label className="label">Parcel Weight (kg)</label>
-                        <input type="number" {...register('parcelWeight')} className="input w-full" placeholder="Parcel Weight" />
+                        <input type="number" step="0.1" min="0" {...register('parcelWeight', { required: true })} className="input w-full" placeholder="Parcel Weight" />
+                        {errors.parcelWeight && <p className='text-red-500 text-sm'>Parcel weight is required</p>}
                     </fieldset>
 
                 </div>
 
                 {/* two column */}
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12'>
                     {/* sender Details */}
 
                     <fieldset className="fieldset">
                         <h4 className="text-2xl font-semibold">Sender Details</h4>
                         {/* sender name */}
                         <label className="label">Sender Name</label>
-                        <input type="text" {...register('senderName')} 
+                        <input type="text" {...register('senderName', { required: true })} 
                         defaultValue={user?.displayName}
                         className="input w-full" placeholder="Sender Name" />
 
                         {/* sender email */}
                         <label className="label">Sender Email</label>
-                        <input type="text" {...register('senderEmail')}
+                        <input type="email" {...register('senderEmail', { required: true })}
                             defaultValue={user?.email}
                             className="input w-full" placeholder="Sender Email" />
 
                         {/* sender region */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Sender Regions</legend>
-                            <select {...register('senderRegion')} defaultValue="Pick a region" className="select">
-                                <option disabled={true}>Pick a region</option>
+                            <select {...register('senderRegion', { required: true })} defaultValue="" className="select w-full">
+                                <option value="" disabled={true}>Pick a region</option>
                                 {
                                     regions.map((r, i) => <option key={i} value={r}>{r}</option>)
                                 }
@@ -147,8 +151,8 @@ const SendParcel = () => {
                         {/* sender districts */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Sender Districts</legend>
-                            <select {...register('senderDistrict')} defaultValue="Pick a district" className="select">
-                                <option disabled={true}>Pick a district</option>
+                            <select {...register('senderDistrict', { required: true })} defaultValue="" className="select w-full">
+                                <option value="" disabled={true}>Pick a district</option>
                                 {
                                     districtsByRegion(senderRegion).map((r, i) => <option key={i} value={r}>{r}</option>)
                                 }
@@ -158,7 +162,7 @@ const SendParcel = () => {
 
                         {/* sender address */}
                         <label className="label mt-4">Sender Address</label>
-                        <input type="text" {...register('senderAddress')} className="input w-full" placeholder="Sender Address" />
+                        <input type="text" {...register('senderAddress', { required: true })} className="input w-full" placeholder="Sender Address" />
 
 
                     </fieldset>
@@ -167,17 +171,17 @@ const SendParcel = () => {
                         <h4 className="text-2xl font-semibold">Receiver Details</h4>
                         {/* receiver name */}
                         <label className="label">Receiver Name</label>
-                        <input type="text" {...register('receiverName')} className="input w-full" placeholder="Receiver Name" />
+                        <input type="text" {...register('receiverName', { required: true })} className="input w-full" placeholder="Receiver Name" />
 
                         {/* receiver email */}
                         <label className="label">Receiver Email</label>
-                        <input type="text" {...register('receiverEmail')} className="input w-full" placeholder="Receiver Email" />
+                        <input type="email" {...register('receiverEmail', { required: true })} className="input w-full" placeholder="Receiver Email" />
 
                         {/* receiver region */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Receiver Regions</legend>
-                            <select {...register('receiverRegion')} defaultValue="Pick a region" className="select">
-                                <option disabled={true}>Pick a region</option>
+                            <select {...register('receiverRegion', { required: true })} defaultValue="" className="select w-full">
+                                <option value="" disabled={true}>Pick a region</option>
                                 {
                                     regions.map((r, i) => <option key={i} value={r}>{r}</option>)
                                 }
@@ -187,8 +191,8 @@ const SendParcel = () => {
                         {/* receiver district */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Receiver District</legend>
-                            <select {...register('receiverDistrict')} defaultValue="Pick a district" className="select">
-                                <option disabled={true}>Pick a district</option>
+                            <select {...register('receiverDistrict', { required: true })} defaultValue="" className="select w-full">
+                                <option value="" disabled={true}>Pick a district</option>
                                 {
                                     districtsByRegion(receiverRegion).map((d, i) => <option key={i} value={d}>{d}</option>)
                                 }
@@ -198,12 +202,12 @@ const SendParcel = () => {
 
                         {/* receiver address */}
                         <label className="label mt-4">Receiver Address</label>
-                        <input type="text" {...register('receiverAddress')} className="input w-full" placeholder="Receiver Address" />
+                        <input type="text" {...register('receiverAddress', { required: true })} className="input w-full" placeholder="Receiver Address" />
 
 
                     </fieldset>
                 </div>
-                <input type="submit" className='btn btn-primary mt-8 text-black' value="Send Parcel" />
+                <input type="submit" className='btn btn-primary mt-8 text-black w-full sm:w-auto' value="Send Parcel" />
             </form>
         </div>
     );

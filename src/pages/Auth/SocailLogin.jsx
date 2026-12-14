@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { useLocation, useNavigate } from "react-router";
 import useAuth from "../../hooks/useAuth";
@@ -9,34 +9,40 @@ const SocialLogin = () => {
   const axiosSecure = useAxios();
   const location = useLocation();
   const navigate = useNavigate();
+  const [error, setError] = useState("");
 
   const handleGoogleSignIn = () => {
+    setError("");
     signInGoogle()
       .then((result) => {
-        console.log(result.user);
-
         const userInfo = {
           email: result.user.email,
           displayName: result.user.displayName,
           photoURL: result.user.photoURL,
         };
-        
-        axiosSecure.post("/users", userInfo).then((res) => {
-          console.log("user data hhas been stored", res.data);
-          navigate(location.state || "/");
-        });
+
+        axiosSecure
+          .post("/users", userInfo)
+          .then(() => {
+            navigate(location.state || "/", { replace: true });
+          })
+          .catch(() => {
+            navigate(location.state || "/", { replace: true });
+          });
       })
-      .catch((error) => {
-        console.log(error);
+      .catch((err) => {
+        setError(err?.message || "Google sign-in failed.");
       });
   };
 
   return (
-    <div className="text-center pb-8">
-      <p className="mb-2">OR</p>
+    <div className="text-center pt-2">
+      <div className="divider text-xs text-base-content/60 my-2">OR</div>
+      {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
       <button
+        type="button"
         onClick={handleGoogleSignIn}
-        className="btn bg-white text-black border-[#e5e5e5]"
+        className="btn bg-white text-black border-[#e5e5e5] w-full hover:bg-base-200"
       >
         <svg
           aria-label="Google logo"

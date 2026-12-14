@@ -57,9 +57,8 @@ const UsersManagement = () => {
 
     return (
         <div>
-            <h2 className='text-4xl'>Manage Users: {users.length}</h2>
-            <p>search text: {searchText}</p>
-            <label className="input">
+            <h2 className='text-2xl sm:text-4xl font-bold mb-4'>Manage Users: {users.length}</h2>
+            <label className="input mb-4 w-full max-w-sm">
                 <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <g
                         strokeLinejoin="round"
@@ -95,7 +94,7 @@ const UsersManagement = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {users.map((user, index) => <tr>
+                        {users.map((user, index) => <tr key={user._id}>
                             <td>
                                 {index + 1}
                             </td>

@@ -45,33 +45,33 @@ const Rider = () => {
             })
     }
     return (
-        <div>
-            <h2 className="text-4xl text-primary">Be a Rider</h2>
-            <form onSubmit={handleSubmit(handleRiderApplication)} className='mt-12 p-4 text-black'>
+        <div className="px-4 py-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-secondary">Be a Rider</h2>
+            <form onSubmit={handleSubmit(handleRiderApplication)} className='mt-8 sm:mt-12 text-black'>
 
                 {/* two column */}
-                <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12'>
                     {/* rider Details */}
 
                     <fieldset className="fieldset">
                         <h4 className="text-2xl font-semibold">Rider Details</h4>
                         {/* rider name */}
                         <label className="label">Rider Name</label>
-                        <input type="text" {...register('name')}
+                        <input type="text" {...register('name', { required: true })}
                             defaultValue={user?.displayName}
-                            className="input w-full" placeholder="Sender Name" />
+                            className="input w-full" placeholder="Your Name" />
 
                         {/* rider email */}
                         <label className="label">Email</label>
-                        <input type="text" {...register('email')}
+                        <input type="email" {...register('email', { required: true })}
                             defaultValue={user?.email}
-                            className="input w-full" placeholder="Sender Email" />
+                            className="input w-full" placeholder="Your Email" />
 
                         {/* rider region */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Regions</legend>
-                            <select {...register('region')} defaultValue="Pick a region" className="select">
-                                <option disabled={true}>Pick a region</option>
+                            <select {...register('region', { required: true })} defaultValue="" className="select w-full">
+                                <option value="" disabled={true}>Pick a region</option>
                                 {
                                     regions.map((r, i) => <option key={i} value={r}>{r}</option>)
                                 }
@@ -81,8 +81,8 @@ const Rider = () => {
                         {/* rider districts */}
                         <fieldset className="fieldset">
                             <legend className="fieldset-legend">Districts</legend>
-                            <select {...register('district')} defaultValue="Pick a district" className="select">
-                                <option disabled={true}>Pick a district</option>
+                            <select {...register('district', { required: true })} defaultValue="" className="select w-full">
+                                <option value="" disabled={true}>Pick a district</option>
                                 {
                                     districtsByRegion(riderRegion).map((r, i) => <option key={i} value={r}>{r}</option>)
                                 }
@@ -92,31 +92,30 @@ const Rider = () => {
 
                         {/* rider address */}
                         <label className="label mt-4">Your Address</label>
-                        <input type="text" {...register('address')} className="input w-full" placeholder="Sender Address" />
+                        <input type="text" {...register('address', { required: true })} className="input w-full" placeholder="Your Address" />
 
 
                     </fieldset>
-                    {/* receiver Details */}
+                    {/* more Details */}
                     <fieldset className="fieldset">
                         <h4 className="text-2xl font-semibold">More Details</h4>
-                        {/* receiver name */}
+                        {/* driving license */}
                         <label className="label">Driving License</label>
-                        <input type="text" {...register('license')} className="input w-full" placeholder="Driving License" />
+                        <input type="text" {...register('license', { required: true })} className="input w-full" placeholder="Driving License" />
 
-                        {/* receiver email */}
+                        {/* nid */}
                         <label className="label">NID</label>
-                        <input type="text" {...register('nid')} className="input w-full" placeholder="NID" />
+                        <input type="text" {...register('nid', { required: true })} className="input w-full" placeholder="NID" />
 
 
                         {/* Bike */}
                         <label className="label mt-4">BIKE</label>
-                        <input type="text" {...register('bike')} className="input w-full" placeholder="Bike" />
-                        {/*  address */}
+                        <input type="text" {...register('bike', { required: true })} className="input w-full" placeholder="Bike" />
 
 
                     </fieldset>
                 </div>
-                <input type="submit" className='btn btn-primary mt-8 text-black' value="Apply as a Rider" />
+                <input type="submit" className='btn btn-primary mt-8 text-black w-full sm:w-auto' value="Apply as a Rider" />
             </form>
         </div>
     );

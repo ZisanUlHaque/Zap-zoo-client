@@ -1,6 +1,7 @@
 import React from 'react';
 import useAuth from '../hooks/useAuth';
 import useRole from '../hooks/useRole';
+import Forbidden from '../components/Forbidden';
 
 const RiderRoute = ({children}) => {
   const {  loading, user } = useAuth();
@@ -8,7 +9,7 @@ const RiderRoute = ({children}) => {
 
   if (loading || !user || roleLoading) {
     return (
-      <div>
+      <div className="flex items-center justify-center min-h-[60vh]">
         <span className="loading loading-infinity loading-xl"></span>
       </div>
     );

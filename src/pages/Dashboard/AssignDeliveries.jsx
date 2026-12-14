@@ -11,7 +11,8 @@ const AssignedDeliveries = () => {
     const axiosSecure = useAxios();
 
     const { data: parcels = [], refetch } = useQuery({
-        queryKey: ['parcels', user.email, 'driver_assigned'],
+        queryKey: ['parcels', user?.email, 'driver_assigned'],
+        enabled: !!user?.email,
         queryFn: async () => {
             const res = await axiosSecure.get(`/parcels/rider?riderEmail=${user.email}&deliveryStatus=driver_assigned`)
 
@@ -45,7 +46,7 @@ const AssignedDeliveries = () => {
 
     return (
         <div>
-            <h2 className="text-4xl">Parcels Pending Pickup: {parcels.length}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mb-4">Parcels Pending Pickup: {parcels.length}</h2>
 
             <div className="overflow-x-auto">
                 <table className="table table-zebra">

@@ -15,6 +15,7 @@ const MyParcels = () => {
 
     const { data: parcels = [], refetch } = useQuery({
         queryKey: ['my-parcels', user?.email],
+        enabled: !!user?.email,
         queryFn: async () => {
             const res = await axiosSecure.get(`/parcels?email=${user.email}`);
             return res.data;
@@ -74,19 +75,18 @@ const MyParcels = () => {
 
     return (
         <div>
-            <h2>All of my parcels : {parcels.length}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mb-4">All of my parcels: {parcels.length}</h2>
             <div className="overflow-x-auto">
                 <table className="table table-zebra">
                     {/* head */}
                     <thead>
                         <tr>
-                            <th></th>
+                            <th>#</th>
                             <th>Name</th>
                             <th>Cost</th>
-                            <th>Tracking Id</th>
                             <th>Payment</th>
+                            <th>Tracking Id</th>
                             <th>Delivery Status</th>
-
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -99,27 +99,27 @@ const MyParcels = () => {
                                 <td>
                                     {
                                         parcel.paymentStatus === 'paid' ?
-                                            <span className='text-green-400'>Paid</span>
+                                            <span className='text-green-600 font-medium'>Paid</span>
                                             :
                                             <button onClick={() => handlePayment(parcel)} className="btn btn-sm btn-primary text-black">Pay</button>
 
                                     }
                                 </td>
                                 <td>
-                                    <Link to={`/parcel-track/${parcel.trackingId}`}>{parcel.trackingId}</Link>
+                                    <Link className="link link-primary" to={`/parcel-track/${parcel.trackingId}`}>{parcel.trackingId}</Link>
                                 </td>
                                 <td>{parcel.deliveryStatus}</td>
             
-                                <td>
-                                    <button className='btn btn-square hover:bg-primary'>
+                                <td className="flex items-center gap-2">
+                                    <Link to={`/parcel-track/${parcel.trackingId}`} className='btn btn-sm btn-square hover:bg-primary'>
                                         <FaMagnifyingGlass />
-                                    </button>
-                                    <button className='btn btn-square hover:bg-primary mx-2'>
+                                    </Link>
+                                    <button className='btn btn-sm btn-square hover:bg-primary'>
                                         <FiEdit></FiEdit>
                                     </button>
                                     <button
                                         onClick={() => handleParcelDelete(parcel._id)}
-                                        className='btn btn-square hover:bg-primary'>
+                                        className='btn btn-sm btn-square hover:bg-primary'>
                                         <FaTrashCan />
                                     </button>
                                 </td>

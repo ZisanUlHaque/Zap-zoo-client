@@ -1,18 +1,23 @@
 import React from 'react';
+import { Link } from 'react-router';
 import Logo from '../../../components/logo';
 
 
 const Footer = () => {
     return (
-        <footer className="footer footer-horizontal text-secondary footer-center p-10">
+        <footer className="footer footer-horizontal bg-secondary text-white footer-center p-10 mt-16 rounded-t-3xl">
             <aside>
-                <Logo></Logo>
-                <p className="font-bold">
-                    ACME Industries Ltd.
-                    <br />
-                    Providing reliable tech since 1992
+                <Logo dark={true}></Logo>
+                <p className="font-semibold mt-3 text-slate-200 max-w-md">
+                    Zhap-Shift Courier &amp; Logistics — Fast, reliable parcel delivery across 64 districts with real-time tracking.
                 </p>
-                <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
+                <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-300 mt-2">
+                    <Link to="/" className="link link-hover">Home</Link>
+                    <Link to="/send-parcel" className="link link-hover">Send Parcel</Link>
+                    <Link to="/rider" className="link link-hover">Be a Rider</Link>
+                    <Link to="/coverage" className="link link-hover">Coverage</Link>
+                </div>
+                <p className="text-xs text-slate-400 mt-3">Copyright © {new Date().getFullYear()} Zhap-Shift - All rights reserved</p>
             </aside>
             <nav>
                 <div className="grid grid-flow-col gap-4">

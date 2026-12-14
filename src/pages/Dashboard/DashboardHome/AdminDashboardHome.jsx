@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import React from 'react';
-import { Legend, Pie, PieChart, Tooltip } from 'recharts';
+import { Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import useAxios from '../../../hooks/useAxios';
 
 const AdminDashboardHome = () => {
@@ -21,9 +21,9 @@ const AdminDashboardHome = () => {
 
     return (
         <div>
-            <h2 className="text-4xl">Admin Dashing</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mb-6">Admin Dashboard</h2>
 
-            <div className="stats shadow">
+            <div className="stats stats-vertical lg:stats-horizontal shadow w-full mb-8">
                 {
                     deliveryStats.map(stat => <div key={stat._id} className="stat">
                         <div className="stat-figure text-secondary">
@@ -41,30 +41,32 @@ const AdminDashboardHome = () => {
                                 ></path>
                             </svg>
                         </div>
-                        <div className="stat-title text-2xl">{stat._id}</div>
-                        <div className="stat-value">{stat.count}</div>
-                        <div className="stat-desc">Jan 1st - Feb 1st</div>
+                        <div className="stat-title text-lg sm:text-xl">{stat._id}</div>
+                        <div className="stat-value text-2xl sm:text-3xl">{stat.count}</div>
+                        <div className="stat-desc">Delivery status overview</div>
                     </div>)
                 }
 
             </div>
-            <div className='w-full h-[400px]'>
-                <PieChart style={{ width: '100%', maxWidth: '500px', maxHeight: '80vh', aspectRatio: 2 }} responsive>
-                    <Pie
-                        dataKey="value"
-                        startAngle={180}
-                        endAngle={0}
-                        data={getPieChartData(deliveryStats)}
-                        cx="50%"
-                        cy="100%"
-                        outerRadius="120%"
-                        fill="#8884d8"
-                        label
-                        isAnimationActive={true}
-                    />
-                    <Legend></Legend>
-                    <Tooltip></Tooltip>
-                </PieChart>
+            <div className='w-full h-[320px] sm:h-[400px]'>
+                <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                        <Pie
+                            dataKey="value"
+                            startAngle={180}
+                            endAngle={0}
+                            data={getPieChartData(deliveryStats)}
+                            cx="50%"
+                            cy="80%"
+                            outerRadius="110%"
+                            fill="#8884d8"
+                            label
+                            isAnimationActive={true}
+                        />
+                        <Legend></Legend>
+                        <Tooltip></Tooltip>
+                    </PieChart>
+                </ResponsiveContainer>
             </div>
         </div>
     );

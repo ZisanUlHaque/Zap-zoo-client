@@ -45,7 +45,7 @@ const ApproveRiders = () => {
 
     return (
         <div>
-            <h2 className="text-5xl">Riders Pending Approval: {riders.length} </h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mb-4">Riders Pending Approval: {riders.length} </h2>
             <div className="overflow-x-auto">
                 <table className="table table-zebra">
                     {/* head */}
@@ -62,7 +62,7 @@ const ApproveRiders = () => {
                     </thead>
                     <tbody>
                         {
-                            riders.map((rider, index) => <tr>
+                            riders.map((rider, index) => <tr key={rider._id}>
                                 <th>{index + 1}</th>
                                 <td>{rider.name}</td>
                                 <td>{rider.email}</td>

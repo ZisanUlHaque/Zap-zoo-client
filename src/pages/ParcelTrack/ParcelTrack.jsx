@@ -17,14 +17,14 @@ const ParcelTrack = () => {
     })
 
     return (
-        <div className='p-8'>
-            <h2 className='text-4xl'>Track your package: {trackingId}</h2>
-            <p>Logs so far: {trackings.length}</p>
+        <div className='p-4 sm:p-8'>
+            <h2 className='text-2xl sm:text-4xl font-bold break-all'>Track your package: {trackingId}</h2>
+            <p className="mt-2 text-base-content/70">Logs so far: {trackings.length}</p>
 
-            <ul className="timeline timeline-vertical">
+            <ul className="timeline timeline-vertical timeline-compact md:timeline-normal mt-6">
                 {
                     trackings.map(log => <li key={log._id}>
-                    <div className="timeline-start">
+                    <div className="timeline-start text-sm">
                         {new Date(log.createdAt).toLocaleString()}
                     </div>
                     <div className="timeline-middle">
@@ -42,15 +42,11 @@ const ParcelTrack = () => {
                         </svg>
                     </div>
                     <div className="timeline-end timeline-box">
-                        <span className='text-xl'>{log.details}</span>
+                        <span className='text-base sm:text-xl'>{log.details}</span>
                     </div>
                     <hr />
                 </li>)
                 }
-                
-                
-                
-                
             </ul>
         </div>
     );

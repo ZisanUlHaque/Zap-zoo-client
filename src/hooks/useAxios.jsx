@@ -4,7 +4,7 @@ import useAuth from "./useAuth";
 import { useNavigate } from "react-router";
 
 const axiosSecure = axios.create({
-  baseURL: "https://zap-shift-server-six-psi.vercel.app",
+  baseURL: "http://localhost:3000",
 });
 
 const useAxios = () => {
@@ -14,8 +14,10 @@ const { user, logOut } = useAuth();
     useEffect(() => {
         // intercept request
         const reqInterceptor = axiosSecure.interceptors.request.use(config => {
-            config.headers.Authorization = `Bearer ${user?.accessToken}`
-            return config
+            if (user?.accessToken) {
+                config.headers.Authorization = `Bearer ${user.accessToken}`;
+            }
+            return config;
         })
 
         // interceptor response
@@ -24,7 +26,7 @@ const { user, logOut } = useAuth();
         }, (error) => {
             console.log(error);
 
-            const statusCode = error.status;
+            const statusCode = error.response?.status ?? error.status;
             if (statusCode === 401 || statusCode === 403) {
                 logOut()
                     .then(() => {

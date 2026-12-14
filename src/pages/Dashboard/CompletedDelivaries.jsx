@@ -9,7 +9,8 @@ const CompletedDeliveries = () => {
     const axiosSecure = useAxios();
 
     const { data: parcels = [], } = useQuery({
-        queryKey: ['parcels', user.email, 'driver_assigned'],
+        queryKey: ['parcels', user?.email, 'parcel_delivered'],
+        enabled: !!user?.email,
         queryFn: async () => {
             const res = await axiosSecure.get(`/parcels/rider?riderEmail=${user.email}&deliveryStatus=parcel_delivered`)
 
@@ -28,7 +29,7 @@ const CompletedDeliveries = () => {
 
     return (
         <div>
-            <h2 className='text-4xl'>Completed Deliveries: {parcels.length}</h2>
+            <h2 className='text-2xl sm:text-4xl font-bold mb-4'>Completed Deliveries: {parcels.length}</h2>
             <div className="overflow-x-auto">
                 <table className="table table-zebra">
                     {/* head */}

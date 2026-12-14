@@ -29,25 +29,29 @@ const brandLogos = [
 
 const Brands = () => {
   return (
-    <div>
-      <h2 className="text-secondary font-bold text-3xl text-center mt-10 mb-8">
+    <div className="px-4">
+      <h2 className="text-secondary font-bold text-2xl sm:text-3xl text-center mt-10 mb-8">
         We've helped thousands of sales teams
       </h2>
       <Swiper
         loop={true}
-        slidesPerView={4}
+        slidesPerView={2}
+        breakpoints={{
+          640: { slidesPerView: 3 },
+          1024: { slidesPerView: 5 },
+        }}
         centeredSlides={true}
         spaceBetween={30}
         grabCursor={true}
         modules={[Autoplay]}
         autoplay={{
-          delay: 1000,
+          delay: 1500,
           disableOnInteraction: false,
         }}
       >
         {brandLogos.map((logo, index) => (
           <SwiperSlide key={index}>
-            <img src={logo} alt="" />
+            <img src={logo} alt="Partner brand logo" className="h-8 object-contain mx-auto" />
           </SwiperSlide>
         ))}
       </Swiper>

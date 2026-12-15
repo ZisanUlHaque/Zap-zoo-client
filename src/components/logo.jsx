@@ -18,8 +18,8 @@ const Logo = ({ dark = false, textClassName = '' }) => {
                     <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                 </svg>
             </div>
-            <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight whitespace-nowrap ${dark ? 'text-white' : 'text-secondary'} ${textClassName}`}>
-                Zhap<span className="text-primary">-</span>Shift
+            <span className={`text-2xl sm:text-3xl font-extrabold tracking-tight whitespace-nowrap ${dark ? 'text-white' : 'text-base-content'} ${textClassName}`}>
+                Duronto
             </span>
         </Link>
     );

@@ -46,8 +46,8 @@ const Rider = () => {
     }
     return (
         <div className="px-4 py-6">
-            <h2 className="text-3xl sm:text-4xl font-bold text-secondary">Be a Rider</h2>
-            <form onSubmit={handleSubmit(handleRiderApplication)} className='mt-8 sm:mt-12 text-black'>
+            <h2 className="text-3xl sm:text-4xl font-bold text-base-content">Be a Rider</h2>
+            <form onSubmit={handleSubmit(handleRiderApplication)} className='mt-8 sm:mt-12 text-base-content'>
 
                 {/* two column */}
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12'>

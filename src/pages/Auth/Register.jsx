@@ -58,7 +58,7 @@ const Register = () => {
 
     return (
         <div className="card bg-base-100 w-full mx-auto max-w-md shrink-0 shadow-2xl border border-base-200 p-6 sm:p-8">
-            <h3 className="text-2xl sm:text-3xl font-bold text-center">Welcome to Zhap-Shift</h3>
+            <h3 className="text-2xl sm:text-3xl font-bold text-center">Welcome to Duronto</h3>
             <p className='text-center text-sm text-base-content/70 mt-1'>Please Register</p>
             <form className="card-body px-0 pb-2" onSubmit={handleSubmit(handleRegistration)}>
                 <fieldset className="fieldset space-y-1">

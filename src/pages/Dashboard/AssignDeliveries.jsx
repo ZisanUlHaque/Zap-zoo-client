@@ -20,11 +20,12 @@ const AssignedDeliveries = () => {
         }
     })
 
-    const handleDeliveryStatusUpdate = (parcel, status) => {
+    const handleDeliveryStatusUpdate = (parcel, status, extra = {}) => {
         const statusInfo = { 
             deliveryStatus: status, 
             riderId: parcel.riderId,
-            trackingId: parcel.trackingId
+            trackingId: parcel.trackingId,
+            ...extra
         }
 
         let message = `Parcel Status is updated with ${status.split('_').join(' ')}`
@@ -42,7 +43,45 @@ const AssignedDeliveries = () => {
                     });
                 }
             })
+            .catch(err => {
+                Swal.fire({
+                    icon: "error",
+                    title: "Verification Failed",
+                    text: err?.response?.data?.message || "Could not update delivery status.",
+                });
+            });
     }
+
+    const handleMarkDelivered = async (parcel) => {
+        const { value: formValues } = await Swal.fire({
+            title: 'Confirm Delivery Proof',
+            html: `
+                <div class="text-left space-y-3">
+                    <p class="text-sm text-gray-600">${parcel.deliveryOtp ? 'Enter the 4-digit Delivery PIN from the customer:' : 'Add a delivery confirmation note:'}</p>
+                    ${parcel.deliveryOtp ? '<input id="swal-otp" type="text" maxlength="4" class="swal2-input w-full m-0" placeholder="4-digit Delivery PIN">' : ''}
+                    <input id="swal-note" type="text" class="swal2-input w-full m-0" placeholder="Delivery note (e.g., Handed to receiver)">
+                </div>
+            `,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: 'Confirm Delivered',
+            preConfirm: () => {
+                const otpEl = document.getElementById('swal-otp');
+                const noteEl = document.getElementById('swal-note');
+                const deliveryOtp = otpEl ? otpEl.value.trim() : '';
+                const deliveryNote = noteEl ? noteEl.value.trim() : '';
+                if (parcel.deliveryOtp && !deliveryOtp) {
+                    Swal.showValidationMessage('Please enter the 4-digit Delivery PIN');
+                    return false;
+                }
+                return { deliveryOtp, deliveryNote };
+            }
+        });
+
+        if (formValues) {
+            handleDeliveryStatusUpdate(parcel, 'parcel_delivered', formValues);
+        }
+    };
 
     return (
         <div>
@@ -81,7 +120,7 @@ const AssignedDeliveries = () => {
                                     onClick={() => handleDeliveryStatusUpdate(parcel, 'parcel_picked_up')}
                                     className='btn btn-primary text-black'>Mark as Picked Up</button>
                                 <button
-                                    onClick={() => handleDeliveryStatusUpdate(parcel, 'parcel_delivered')}
+                                    onClick={() => handleMarkDelivered(parcel)}
                                     className='btn btn-primary text-black mx-2'>Mark as Delivered</button>
                             </td>
                         </tr>)}

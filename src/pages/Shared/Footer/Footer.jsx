@@ -9,7 +9,7 @@ const Footer = () => {
             <aside>
                 <Logo dark={true}></Logo>
                 <p className="font-semibold mt-3 text-slate-200 max-w-md">
-                    Zhap-Shift Courier &amp; Logistics — Fast, reliable parcel delivery across 64 districts with real-time tracking.
+                    Duronto Courier &amp; Logistics — Fast, reliable parcel delivery across 64 districts with real-time tracking.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-300 mt-2">
                     <Link to="/" className="link link-hover">Home</Link>
@@ -17,7 +17,7 @@ const Footer = () => {
                     <Link to="/rider" className="link link-hover">Be a Rider</Link>
                     <Link to="/coverage" className="link link-hover">Coverage</Link>
                 </div>
-                <p className="text-xs text-slate-400 mt-3">Copyright © {new Date().getFullYear()} Zhap-Shift - All rights reserved</p>
+                <p className="text-xs text-slate-400 mt-3">Copyright © {new Date().getFullYear()} Duronto - All rights reserved</p>
             </aside>
             <nav>
                 <div className="grid grid-flow-col gap-4">

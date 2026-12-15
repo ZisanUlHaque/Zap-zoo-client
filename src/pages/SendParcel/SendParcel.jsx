@@ -90,8 +90,8 @@ const SendParcel = () => {
 
     return (
         <div className="px-4 py-6">
-            <h2 className="text-3xl sm:text-5xl font-bold">Send A Parcel</h2>
-            <form onSubmit={handleSubmit(handleSendParcel)} className='mt-8 sm:mt-12 text-black'>
+            <h2 className="text-3xl sm:text-5xl font-bold text-base-content">Send A Parcel</h2>
+            <form onSubmit={handleSubmit(handleSendParcel)} className='mt-8 sm:mt-12 text-base-content'>
                 {/* parcel type*/}
                 <div className="flex flex-wrap gap-6">
                     <label className="label cursor-pointer gap-2">

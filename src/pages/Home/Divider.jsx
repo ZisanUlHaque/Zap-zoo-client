@@ -23,28 +23,28 @@ const serviceData = [
 
 const Divider = () => {
     return (
-        <div className="w-full bg-[#f5f7f7] py-12 mt-10">
-            <div className="m-5 hidden md:block">
-                <div className="border-t-2 border-dotted border-gray-300 mb-6"></div>
+        <div className="w-full bg-base-200/70 py-12 px-4 sm:px-8 mt-10 rounded-3xl">
+            <div className="mb-6 hidden md:block">
+                <div className="border-t-2 border-dotted border-base-300"></div>
             </div>
-            <div className="max-w-6xl mx-auto px-4 space-y-10">
+            <div className="space-y-6">
                 {serviceData.map((item, index) => (
-                    <div key={index} className="flex flex-col md:flex-row items-center bg-white rounded-2xl p-6 shadow-sm gap-6">
+                    <div key={index} className="flex flex-col md:flex-row items-center bg-base-100 border border-base-200 rounded-2xl p-6 shadow-sm gap-6">
                         <div className="w-full md:w-1/3 flex justify-center">
                             <img src={item.img} alt={item.title} className="w-28 md:w-36" />
                         </div>
                         <div className="hidden md:flex h-full justify-center">
-                            <div className="border-l-2 border-dotted border-gray-300 h-32"></div>
+                            <div className="border-l-2 border-dotted border-base-300 h-32"></div>
                         </div>
                         <div className="w-full md:w-2/3">
-                            <h2 className="text-2xl font-semibold text-gray-800">{item.title}</h2>
-                            <p className="text-gray-600 mt-2">{item.desc}</p>
+                            <h2 className="text-2xl font-semibold text-base-content">{item.title}</h2>
+                            <p className="text-base-content/75 mt-2">{item.desc}</p>
                         </div>
                     </div>
                 ))}
             </div>
-            <div className="m-5 hidden md:block">
-                <div className="border-t-2 border-dotted border-gray-300 mb-6"></div>
+            <div className="mt-6 hidden md:block">
+                <div className="border-t-2 border-dotted border-base-300"></div>
             </div>
         </div>
     );

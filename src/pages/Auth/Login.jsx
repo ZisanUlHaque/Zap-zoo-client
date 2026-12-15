@@ -59,7 +59,7 @@ const Login = () => {
                         {isSubmitting ? <span className="loading loading-spinner loading-sm"></span> : 'Login'}
                     </button>
                 </fieldset>
-                <p className="text-sm text-center mt-2">New to Zhap-Shift? <Link
+                <p className="text-sm text-center mt-2">New to Duronto? <Link
                     state={location.state}
                     className='text-blue-500 underline font-medium'
                     to="/register">Register</Link></p>

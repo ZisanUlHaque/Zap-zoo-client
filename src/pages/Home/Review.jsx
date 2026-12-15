@@ -8,7 +8,7 @@ const Reviews = ({ reviewPromise }) => {
     const reviews = use(reviewPromise);
 
     return (
-        <div className='my-14 sm:my-24 px-4'>
+        <div className='my-14 sm:my-24'>
             <div className='text-center mb-12 sm:mb-16 max-w-3xl mx-auto'>
                 <h3 className="text-2xl sm:text-3xl text-center font-bold my-4">Review</h3>
                 <p className="text-sm sm:text-base text-base-content/80">Discover what our customers say about their experience with us. We take pride in delivering quality service and building trust every day. We work hard to ensure a seamless experience for everyone. Read how our customers feel about the services we provide.</p>

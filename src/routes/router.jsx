@@ -58,6 +58,10 @@ export const router = createBrowserRouter([
         loader: () => fetch("/warehouses.json").then((res) => res.json()),
       },
       {
+        path: "parcel-track",
+        Component: ParcelTrack,
+      },
+      {
         path: "parcel-track/:trackingId",
         Component: ParcelTrack,
       },

@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 @plugin "daisyui" {
-   themes: light --default;
+   themes: light --default, dark;
 };
 
 @plugin "daisyui/theme" {
@@ -11,6 +11,14 @@
   --color-secondary: #03373D;
 }
 
+@plugin "daisyui/theme" {
+  name: "dark";
+  --color-primary: #CAEB66;
+  --color-secondary: #03373D;
+  --color-base-100: #0B191C;
+  --color-base-200: #112428;
+  --color-base-300: #1B3439;
+}
 
 html {
   scroll-behavior: smooth;
@@ -20,5 +28,4 @@ body {
   font-family: "Urbanist", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
-  background-color: #fafafa;
 }

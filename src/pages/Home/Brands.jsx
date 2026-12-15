@@ -29,7 +29,7 @@ const brandLogos = [
 
 const Brands = () => {
   return (
-    <div className="px-4">
+    <div>
       <h2 className="text-secondary font-bold text-2xl sm:text-3xl text-center mt-10 mb-8">
         We've helped thousands of sales teams
       </h2>

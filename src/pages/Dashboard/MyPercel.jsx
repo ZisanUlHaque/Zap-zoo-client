@@ -1,17 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import React from 'react';
+import React, { useState } from 'react';
 
 
 import { FiEdit } from 'react-icons/fi';
-import { FaMagnifyingGlass, FaTrashCan } from 'react-icons/fa6';
+import { FaMagnifyingGlass, FaPrint, FaTrashCan } from 'react-icons/fa6';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router';
 import useAxios from '../../hooks/useAxios';
 import useAuth from '../../hooks/useAuth';
+import ShippingLabelModal from '../../components/ShippingLabelModal';
 
 const MyParcels = () => {
     const { user } = useAuth();
     const axiosSecure = useAxios();
+    const [labelParcel, setLabelParcel] = useState(null);
 
     const { data: parcels = [], refetch } = useQuery({
         queryKey: ['my-parcels', user?.email],
@@ -86,6 +88,7 @@ const MyParcels = () => {
                             <th>Cost</th>
                             <th>Payment</th>
                             <th>Tracking Id</th>
+                            <th>Delivery PIN</th>
                             <th>Delivery Status</th>
                             <th>Actions</th>
                         </tr>
@@ -108,18 +111,31 @@ const MyParcels = () => {
                                 <td>
                                     <Link className="link link-primary" to={`/parcel-track/${parcel.trackingId}`}>{parcel.trackingId}</Link>
                                 </td>
+                                <td>
+                                    {parcel.deliveryOtp ? (
+                                        <span className="badge badge-outline font-mono font-bold">{parcel.deliveryOtp}</span>
+                                    ) : (
+                                        <span className="text-xs text-base-content/50">—</span>
+                                    )}
+                                </td>
                                 <td>{parcel.deliveryStatus}</td>
             
                                 <td className="flex items-center gap-2">
-                                    <Link to={`/parcel-track/${parcel.trackingId}`} className='btn btn-sm btn-square hover:bg-primary'>
+                                    <button
+                                        onClick={() => setLabelParcel(parcel)}
+                                        title="Print Shipping Label & QR"
+                                        className='btn btn-sm btn-square hover:bg-primary hover:text-black'>
+                                        <FaPrint />
+                                    </button>
+                                    <Link to={`/parcel-track/${parcel.trackingId}`} title="Track Parcel" className='btn btn-sm btn-square hover:bg-primary hover:text-black'>
                                         <FaMagnifyingGlass />
                                     </Link>
-                                    <button className='btn btn-sm btn-square hover:bg-primary'>
+                                    <button className='btn btn-sm btn-square hover:bg-primary hover:text-black'>
                                         <FiEdit></FiEdit>
                                     </button>
                                     <button
                                         onClick={() => handleParcelDelete(parcel._id)}
-                                        className='btn btn-sm btn-square hover:bg-primary'>
+                                        className='btn btn-sm btn-square hover:bg-primary hover:text-black'>
                                         <FaTrashCan />
                                     </button>
                                 </td>
@@ -129,6 +145,7 @@ const MyParcels = () => {
                     </tbody>
                 </table>
             </div>
+            <ShippingLabelModal parcel={labelParcel} onClose={() => setLabelParcel(null)} />
         </div>
     );
 };
